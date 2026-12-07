@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Room Reservation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Student Room Reservation</h1>
+    <p>Fill out the form below to request a room for your class or group study.</p>
+  </header>
+
+  <main>
+    <section class="form-container">
+      <h2>Reservation Form</h2>
+
+      <form id="reservationForm">
+        <div class="input-group">
+          <label for="studentName">Student Name:</label>
+          <input type="text" id="studentName" placeholder="e.g. Juan Dela Cruz" required>
+        </div>
+
+        <div class="input-group">
+          <label for="studentId">Student ID Number:</label>
+          <input type="text" id="studentId" placeholder="e.g. 2025-1030891" required>
+        </div>
+
+        <div class="input-group">
+          <label for="section">Section:</label>
+          <input type="text" id="section" placeholder="e.g. BSIT-201" required>
+        </div>
+
+        <div class="input-group">
+          <label for="room">Select Room:</label>
+          <select id="room" required>
+            <option value="">-- Choose a Room --</option>
+            <option value="Room 402 - Computer Lab">Room 402 - Computer Lab</option>
+            <option value="Room 405 - Classroom">Room 405 - Classroom</option>
+            <option value="Room 412 - Computer Lab">Room 412 - Computer Lab</option>
+            <option value="Room 413 - Classroom">Room 413 - Classroom</option>
+            <option value="AVR 2 - Multimedia Room">AVR 2 - Multimedia Room</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="date">Date of Reservation:</label>
+          <input type="date" id="date" required>
+        </div>
+
+        <div class="input-group">
+          <label for="timeIn">Time In:</label>
+          <input type="time" id="timeIn" required>
+        </div>
+
+        <div class="input-group">
+          <label for="timeOut">Time Out:</label>
+          <input type="time" id="timeOut" required>
+        </div>
+
+        <button type="submit">Submit Reservation</button>
+      </form>
+    </section>
+
+    <section class="result-container">
+      <h2>Submitted Form Status</h2>
+
+      <!-- Error message shows up here -->
+      <div id="errorMessage" class="error-box"></div>
+
+      <!-- Confirmation receipt shows up here -->
+      <div id="confirmationBox" class="success-box">
+        <h3>Reservation Submitted!</h3>
+        <p><strong>Status:</strong> <span class="status-tag">Pending</span></p>
+        <hr>
+        <p><strong>Student Name:</strong> <span id="displayName"></span></p>
+        <p><strong>ID Number:</strong> <span id="displayId"></span></p>
+        <p><strong>Section:</strong> <span id="displaySection"></span></p>
+        <p><strong>Room:</strong> <span id="displayRoom"></span></p>
+        <p><strong>Date:</strong> <span id="displayDate"></span></p>
+        <p><strong>Time In:</strong> <span id="displayTimeIn"></span></p>
+        <p><strong>Time Out:</strong> <span id="displayTimeOut"></span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Web Programming Lab Activity 3 - Student Room Reservation</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
