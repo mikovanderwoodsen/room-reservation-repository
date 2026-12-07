@@ -1,64 +1,42 @@
 const form = document.getElementById("reservationForm");
-const errorBox = document.getElementById("errorBox");
+const errorMessage = document.getElementById("errorMessage");
 const confirmationBox = document.getElementById("confirmationBox");
-const emptyState = document.getElementById("emptyState");
-
-function formatTime12Hour(timeString) {
-  const [hourStr, minute] = timeString.split(":");
-  let hour = parseInt(hourStr, 10);
-  const ampm = hour >= 12 ? "PM" : "AM";
-  hour = hour % 12 || 12;
-  return `${hour}:${minute} ${ampm}`;
-}
-
-function showError(message) {
-  errorBox.textContent = message;
-  errorBox.classList.remove("hidden");
-}
-
-function clearError() {
-  errorBox.textContent = "";
-  errorBox.classList.add("hidden");
-}
 
 form.addEventListener("submit", function (event) {
   event.preventDefault();
 
-  const studentName = document.getElementById("studentName").value.trim();
-  const studentId = document.getElementById("studentId").value.trim();
+  const name = document.getElementById("studentName").value.trim();
+  const id = document.getElementById("studentId").value.trim();
   const section = document.getElementById("section").value.trim();
-  const room = document.getElementById("roomSelect").value;
-  const reservationDate = document.getElementById("reservationDate").value;
+  const room = document.getElementById("room").value;
+  const date = document.getElementById("date").value;
   const timeIn = document.getElementById("timeIn").value;
   const timeOut = document.getElementById("timeOut").value;
 
-  if (!studentName || !studentId || !section || !room || !reservationDate || !timeIn || !timeOut) {
-    showError("Please fill out all required fields before submitting your reservation.");
-    return;
-  }
-  const idPattern = /^\d{4}-\d{6,7}$/;
-  if (!idPattern.test(studentId)) {
-    showError("Invalid Student ID format. Use YYYY-XXXXXXX (for example: 2025-1030891).");
+  if (name === "" || id === "" || section === "" || room === "" || date === "" || timeIn === "" || timeOut === "") {
+    errorMessage.textContent = "Please complete all fields before submitting your reservation.";
+    errorMessage.style.display = "block";
+    confirmationBox.style.display = "none";
     return;
   }
 
   if (timeOut <= timeIn) {
-    showError("Invalid schedule: Time Out must be later than Time In.");
+    errorMessage.textContent = "Time Out must be later than Time In. Please fix your schedule.";
+    errorMessage.style.display = "block";
+    confirmationBox.style.display = "none";
     return;
   }
 
-  clearError();
-  emptyState.classList.add("hidden");
 
-  const randomCode = Math.floor(1000 + Math.random() * 9000);
-  document.getElementById("refNumber").textContent = `REQ-${randomCode}`;
+  errorMessage.style.display = "none";
 
-  document.getElementById("outName").textContent = studentName;
-  document.getElementById("outId").textContent = studentId;
-  document.getElementById("outSection").textContent = section;
-  document.getElementById("outRoom").textContent = room;
-  document.getElementById("outDate").textContent = reservationDate;
-  document.getElementById("outTime").textContent = `${formatTime12Hour(timeIn)} – ${formatTime12Hour(timeOut)}`;
+  document.getElementById("displayName").textContent = name;
+  document.getElementById("displayId").textContent = id;
+  document.getElementById("displaySection").textContent = section;
+  document.getElementById("displayRoom").textContent = room;
+  document.getElementById("displayDate").textContent = date;
+  document.getElementById("displayTimeIn").textContent = timeIn;
+  document.getElementById("displayTimeOut").textContent = timeOut;
 
-  confirmationBox.classList.remove("hidden");
+  confirmationBox.style.display = "block";
 });
